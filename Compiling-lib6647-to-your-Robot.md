@@ -18,11 +18,11 @@ Then, add **lib6647**, **jackson-core**, **jackson-databind**, and **jackson-ann
 
 ```
     // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
-    compile group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.10.0.pr1'
+    compile group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.10.1'
     // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-core
-    compile group: 'com.fasterxml.jackson.core', name: 'jackson-core', version: '2.10.0.pr1'
+    compile group: 'com.fasterxml.jackson.core', name: 'jackson-core', version: '2.10.1'
     // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-annotations
-    compile group: 'com.fasterxml.jackson.core', name: 'jackson-annotations', version: '2.10.0.pr1'
+    compile group: 'com.fasterxml.jackson.core', name: 'jackson-annotations', version: '2.10.1'
 
     // lib6647
     compile group: 'com.github.pacoito123', name: 'lib6647', version: '-SNAPSHOT'
@@ -30,24 +30,32 @@ Then, add **lib6647**, **jackson-core**, **jackson-databind**, and **jackson-ann
 
 Your dependencies in should look like this (again, if none other than WPILib's dependencies are present):
 
-```
+``` 
     dependencies {
         // WPILib dependencies.
-        compile wpi.deps.wpilib()
-        compile wpi.deps.vendor.java()
+        implementation wpi.deps.wpilib()
+        nativeZip wpi.deps.wpilibJni(wpi.platforms.roborio)
+        nativeDesktopZip wpi.deps.wpilibJni(wpi.platforms.desktop)
+
+        implementation wpi.deps.vendor.java()
         nativeZip wpi.deps.vendor.jni(wpi.platforms.roborio)
         nativeDesktopZip wpi.deps.vendor.jni(wpi.platforms.desktop)
-        testCompile 'junit:junit:4.12'
+
+        testImplementation 'junit:junit:4.12'
 
         // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
-    	compile group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.10.0.pr1'
+    	compile group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.10.1'
     	// https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-core
-    	compile group: 'com.fasterxml.jackson.core', name: 'jackson-core', version: '2.10.0.pr1'
+    	compile group: 'com.fasterxml.jackson.core', name: 'jackson-core', version: '2.10.1'
     	// https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-annotations
-    	compile group: 'com.fasterxml.jackson.core', name: 'jackson-annotations', version: '2.10.0.pr1'
+    	compile group: 'com.fasterxml.jackson.core', name: 'jackson-annotations', version: '2.10.1'
 
         // lib6647
         compile group: 'com.github.pacoito123', name: 'lib6647', version: '-SNAPSHOT'
+
+        // Enable simulation gui support. Must check the box in vscode to enable support
+        // upon debugging
+        simulation wpi.deps.sim.gui(wpi.platforms.desktop, false)
     }
 ```
 
